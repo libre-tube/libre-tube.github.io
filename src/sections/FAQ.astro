@@ -2,89 +2,190 @@
 import Details from "../components/Details.astro";
 ---
 
-<section id="faq">
-  <div class="faq">
-    <Details title="What is the goal of the project?">
-      YouTube has an extremely invasive privacy policy which relies on using
-      user data in unethical ways. They store a lot of your personal data -
-      ranging from ideas, music taste, content, political opinions, and much
-      more than you think. <br />
-      LibreTube aims at improving the users' privacy by being independent from
-      Google and bypassing their data collection as much as possible. The app
-      only sends the minimum amount of data necessary to ensure that the app works,
-      e.g. it only loads the YouTube-video you want to play without tracking your
-      behavior when using the app.
-    </Details>
-    <Details title="Is it possible to log in with a Google account?">
-      Google accounts are not supported and never will be, however importing
-      subscriptions from YouTube is possible.<br />
-      Explore the FAQ to learn more about the process of importing subscriptions.
-    </Details>
-    <Details title="How can I import my subscriptions from YouTube?">
-      1. Go to Google's
-      <a href="https://takeout.google.com/" target="_blank">Takeout Page</a>. <br
-      />
-      2. Select <b>only</b> YouTube and YouTube Music. <br />
-      3. Choose only <b>Subscriptions</b> Under the
-      <b>All data included</b> section. <br />
-      4. Create Export and Download the zip. <br />
-      5. Extract the zip and locate the <b>subscriptions.csv</b> file.
-      <br />
-      6. Open LibreTube and navigate to Settings &gt; Backup &amp; restore &gt; Import
-      subscriptions. <br />
-      7. Select the <strong>subscriptions.csv</strong> (may be named in the language
-      of your YT account instead) file.
-    </Details>
-    <Details title="How can I contribute to LibreTube?">
-      Whether you have ideas, translations, design changes, code cleaning, or
-      real heavy code changes, help is always welcome. The more is done the
-      better it gets! <br />
-      If you're interested in contributing, you can browse the
-      <a href="https://github.com/libre-tube/LibreTube/issues" target="_blank"
-        >issues</a
-      >
-      or create a new one to discuss your feature idea. Every contribution is very
-      welcome.
-    </Details>
-    <Details title="Help! My language is not supported">
-      You can help translating the app in the language you speak
-      <a
-        href="https://hosted.weblate.org/projects/libretube/libretube/"
-        target="_blank">here</a
-      >.
-    </Details>
-    <Details title="Where are downloaded files stored?">
-      Downloaded files are stored in external private storage (<code
-        >Android/data/com.github.libretube</code
-      >).<br />
-      Note that since Android 11, the <code>READ_EXTERNAL_STORAGE</code>
-      permission does not grant third party apps access to external private storage,
-      requiring workarounds.<br />
-      The (usually hidden, not to be confused with Files by Google) Android built-in
-      Files app will always have access to this directory. <br />
-      In the downloaded files, audio and video are separated. Hence it is recommended
-      to exclusively use LibreTube for playing downloaded media.
-    </Details>
+<section id="faq" class="faq-section" aria-labelledby="faq-title">
+  <div class="container faq-layout">
+    <div class="faq-intro" data-reveal>
+      <h2 id="faq-title">FAQ</h2>
+      <p>
+        Still have questions?
+        <a
+          href="https://github.com/libre-tube/LibreTube/issues"
+          target="_blank"
+          rel="noopener noreferrer">Open an issue on GitHub</a
+        >.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      <Details title="What is the goal of the project?">
+        <p>
+          YouTube has an extremely invasive privacy policy which relies on using
+          user data in unethical ways. They store a lot of your personal data -
+          ranging from ideas, music taste, content, political opinions, and much
+          more than you think.
+        </p>
+        <p>
+          LibreTube aims at improving the users' privacy by being independent
+          from Google and bypassing their data collection as much as possible.
+          The app only sends the minimum amount of data necessary to ensure that
+          the app works, e.g. it only loads the YouTube-video you want to play
+          without tracking your behavior when using the app.
+        </p>
+      </Details>
+
+      <Details title="Is it possible to log in with a Google account?">
+        <p>
+          Google accounts are not supported and never will be, however importing
+          subscriptions from YouTube is possible. Explore the FAQ to learn more
+          about the process of importing subscriptions.
+        </p>
+      </Details>
+
+      <Details title="How can I import my subscriptions from YouTube?">
+        <ol>
+          <li>
+            Go to Google's
+            <a
+              href="https://takeout.google.com/"
+              target="_blank"
+              rel="noopener noreferrer">Takeout Page</a
+            >.
+          </li>
+          <li>Select <strong>only</strong> YouTube and YouTube Music.</li>
+          <li>
+            Choose only <strong>Subscriptions</strong> under the
+            <strong>All data included</strong> section.
+          </li>
+          <li>Create Export and download the zip.</li>
+          <li>
+            Extract the zip and locate the
+            <strong>subscriptions.csv</strong> file.
+          </li>
+          <li>
+            Open LibreTube and navigate to Settings &gt; Backup &amp; restore
+            &gt; Import subscriptions.
+          </li>
+          <li>
+            Select the <strong>subscriptions.csv</strong> (may be named in the
+            language of your YouTube account instead) file.
+          </li>
+        </ol>
+      </Details>
+
+      <Details title="How can I contribute to LibreTube?">
+        <p>
+          Whether you have ideas, translations, design changes, code cleaning,
+          or real heavy code changes, help is always welcome. The more is done
+          the better it gets!
+        </p>
+        <p>
+          If you're interested in contributing, you can browse the
+          <a
+            href="https://github.com/libre-tube/LibreTube/issues"
+            target="_blank"
+            rel="noopener noreferrer">issues</a
+          > or create a new one to discuss your feature idea. Every contribution
+          is very welcome.
+        </p>
+      </Details>
+
+      <Details title="Help! My language is not supported">
+        <p>
+          You can help translating the app in the language you speak
+          <a
+            href="https://hosted.weblate.org/projects/libretube/libretube/"
+            target="_blank"
+            rel="noopener noreferrer">here</a
+          >.
+        </p>
+      </Details>
+
+      <Details title="Where are downloaded files stored?">
+        <p>
+          Downloaded files are stored in external private storage
+          (<code>Android/data/com.github.libretube</code>).
+        </p>
+        <p>
+          Note that since Android 11, the <code>READ_EXTERNAL_STORAGE</code>
+          permission does not grant third party apps access to external private
+          storage, requiring workarounds. The (usually hidden, not to be
+          confused with Files by Google) Android built-in Files app will always
+          have access to this directory.
+        </p>
+        <p>
+          In the downloaded files, audio and video are separated. Hence it is
+          recommended to exclusively use LibreTube for playing downloaded
+          media.
+        </p>
+      </Details>
+    </div>
   </div>
 </section>
 
 <style>
-  /* FAQ Section */
-  #faq {
-    min-height: 90vh;
+  .container {
+    width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+    margin-inline: auto;
   }
 
-  .faq {
-    width: 60%;
+  .faq-section {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.75fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .faq-intro {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    font-weight: 850;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .faq-intro p {
+    max-width: 26ch;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--on-surface-variant);
+  }
+
+  .faq-intro a {
+    color: var(--primary);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--effects-default);
+  }
+
+  .faq-intro a:hover {
+    color: var(--on-surface);
+  }
+
+  .faq-list {
     display: flex;
     flex-direction: column;
-    row-gap: 1.5rem;
-    padding-top: 5rem;
+    gap: 0.75rem;
   }
 
-  @media screen and (max-width: 800px) {
-    .faq {
-      min-width: 85%;
+  @media (max-width: 900px) {
+    .faq-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    .faq-intro {
+      position: static;
     }
   }
 </style>
