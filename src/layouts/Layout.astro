@@ -1,7 +1,14 @@
 ---
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
+import banner from "../assets/banners/banner.png";
 import "../styles/global.css";
+
+const title = "LibreTube";
+const description = "An alternative frontend for YouTube, for Android.";
+const site = Astro.site ?? new URL("https://libretube.dev");
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(banner.src, site);
 ---
 
 <!doctype html>
@@ -10,38 +17,34 @@ import "../styles/global.css";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>LibreTube</title>
+    <title>{title}</title>
 
-    <meta
-      name="description"
-      content="An alternative frontend for YouTube, for Android."
-    />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161316" />
+    <link rel="canonical" href={canonical.href} />
 
-    <meta property="og:url" content="https://libre-tube.github.io" />
+    <meta property="og:url" content={canonical.href} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="LibreTube" />
-    <meta
-      property="og:description"
-      content="An alternative frontend for YouTube, for Android."
-    />
-    <meta property="og:image" content="../assets/banners/banner.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="2280" />
+    <meta property="og:image:height" content="1080" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content="libre-tube.github.io" />
-    <meta property="twitter:url" content="https://libre-tube.github.io" />
-    <meta name="twitter:title" content="LibreTube" />
-    <meta
-      name="twitter:description"
-      content="An alternative frontend for YouTube, for Android."
-    />
-    <meta name="twitter:image" content="../assets/banners/banner.png" />
+    <meta name="twitter:domain" content={canonical.hostname} />
+    <meta name="twitter:url" content={canonical.href} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
   </head>
   <body>
     <Navbar />
-    <main>
+    <main id="main">
       <slot />
-      <Footer />
     </main>
+    <Footer />
   </body>
 </html>
 
