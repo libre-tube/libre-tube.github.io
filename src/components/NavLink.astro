@@ -11,14 +11,36 @@ const { href, title } = Astro.props;
 
 <style>
   a {
-    color: var(--text);
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-    text-transform: uppercase;
-    font-size: 1.5rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.75rem;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    color: var(--on-surface-variant);
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color var(--effects-default),
+      color var(--effects-default),
+      border-radius var(--spatial-fast),
+      transform var(--spatial-fast);
   }
 
   a:hover {
-    border-bottom: 2px solid var(--accent);
+    color: var(--on-surface);
+    background-color: var(--surface-container-high);
+  }
+
+  a:active {
+    border-radius: 0.875rem;
+    transform: scale(0.95);
+  }
+
+  a.is-active {
+    color: var(--on-secondary-container);
+    background-color: var(--secondary-container);
   }
 </style>

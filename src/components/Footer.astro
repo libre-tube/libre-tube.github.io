@@ -1,33 +1,43 @@
 ---
-
+const year = new Date().getFullYear();
 ---
 
-<footer>
-  <p>
-    Designed by <a href="https://github.com/XelXen/">XelXen</a> &amp;
-    <a href="https://github.com/Bnyro/">Bnyro</a><br />
-    Copyright &copy; <span id="year"></span>
-  </p>
+<footer class="footer">
+  <div class="footer-inner">
+    <p>
+      Designed by <a href="https://github.com/XelXen/">XelXen</a> &amp;
+      <a href="https://github.com/Bnyro/">Bnyro</a>
+    </p>
+    <p>Copyright &copy; {year}</p>
+  </div>
 </footer>
 
 <style>
-  footer {
-    padding: 1rem 0;
+  .footer {
+    padding: 2rem 0 2.5rem;
+    border-top: 1px solid rgba(76, 64, 68, 0.35);
   }
 
-  footer p {
-    color: var(--accent);
+  .footer-inner {
+    width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+    margin-inline: auto;
+    display: grid;
+    justify-items: center;
+    gap: 0.2rem;
     text-align: center;
-    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--on-surface-variant);
   }
 
-  footer a {
+  a {
+    color: var(--on-surface);
     text-decoration: underline;
+    text-decoration-color: var(--outline);
+    text-underline-offset: 0.2em;
+    transition: color var(--effects-default);
   }
 
-  @media screen and (max-width: 800px) {
-    footer {
-      margin-top: 3rem;
-    }
+  a:hover {
+    color: var(--primary);
   }
 </style>

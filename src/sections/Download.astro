@@ -3,76 +3,239 @@ import Github from "../assets/icons/Github.astro";
 import FDroid from "../assets/icons/FDroid.astro";
 import Izzysoft from "../assets/icons/Izzysoft.astro";
 import DownloadButton from "../components/DownloadButton.astro";
-import LibreTubeLogo from "../assets/icons/libretube.astro";
+import Emblem from "../components/Emblem.astro";
 ---
 
-<section class="download">
-  <div id="logo"><LibreTubeLogo /></div>
-  <h1>GET IT NOW!</h1>
-  <h2>An alternative frontend for YouTube, for Android.</h2>
-  <div class="download-links">
-    <DownloadButton
-      href="https://github.com/libre-tube/LibreTube/releases/latest"
-    >
-      <Github />
-      DOWNLOAD
-    </DownloadButton>
-    <DownloadButton href="https://f-droid.org/en/packages/com.github.libretube">
-      <FDroid />
-      DOWNLOAD
-    </DownloadButton>
-    <DownloadButton
-      href="https://apt.izzysoft.de/fdroid/index/apk/com.github.libretube"
-    >
-      <Izzysoft />
-      DOWNLOAD
-    </DownloadButton>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title">Get it <span>now!</span></h1>
+      <p class="lead">An alternative frontend for YouTube, for Android.</p>
+      <div class="download-links">
+        <DownloadButton
+          href="https://github.com/libre-tube/LibreTube/releases/latest"
+          name="GitHub"
+          variant="filled"
+        >
+          <Github slot="icon" />
+        </DownloadButton>
+        <DownloadButton
+          href="https://f-droid.org/en/packages/com.github.libretube/"
+          name="F-Droid"
+        >
+          <FDroid slot="icon" />
+        </DownloadButton>
+        <DownloadButton
+          href="https://apt.izzysoft.de/fdroid/index/apk/com.github.libretube"
+          name="IzzyOnDroid"
+        >
+          <Izzysoft slot="icon" />
+        </DownloadButton>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <Emblem />
+      <svg class="deco deco-star" viewBox="0 0 100 100" aria-hidden="true">
+        <path
+          d="M50 0c5 32 18 45 50 50-32 5-45 18-50 50-5-32-18-45-50-50 32-5 45-18 50-50Z"
+        ></path>
+      </svg>
+      <span class="deco deco-pill" aria-hidden="true"></span>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Start Page */
-  .download {
-    background-image: radial-gradient(
-      circle 1000px at 95% -25%,
-      rgb(247, 159, 169) 0%,
-      rgba(22, 19, 22, 1) 100%
+  .container {
+    width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+    margin-inline: auto;
+  }
+
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: calc(100svh - var(--header-height));
+    padding-block: clamp(3rem, 6vw, 5rem);
+    background: radial-gradient(
+      52rem 38rem at 82% -8%,
+      rgba(255, 90, 139, 0.26) 0%,
+      rgba(255, 209, 167, 0.09) 42%,
+      transparent 72%
     );
-    padding-block: 3rem;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: clamp(3.4rem, 7.5vw, 6.75rem);
+    font-weight: 750;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    animation: rise 700ms var(--ease-spatial) both;
+  }
+
+  h1 span {
+    color: var(--primary);
+  }
+
+  .lead {
+    margin-top: 1.25rem;
+    max-width: 30rem;
+    font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+    font-weight: 450;
+    line-height: 1.4;
+    color: var(--on-surface-variant);
+    animation: rise 700ms var(--ease-spatial) 90ms both;
   }
 
   .download-links {
     display: flex;
-    gap: 3rem;
     flex-wrap: wrap;
-    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    animation: rise 700ms var(--ease-spatial) 180ms both;
   }
 
-  .download h1 {
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: 3rem;
+  .hero-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding-block: 2rem;
   }
 
-  .download h2 {
-    text-align: center;
-    margin: 0 1rem;
-    margin-bottom: 1rem;
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    width: 115%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(255, 177, 194, 0.18),
+      transparent 72%
+    );
+    pointer-events: none;
   }
 
-  .download-links img {
-    width: 15rem;
+  .hero-art :global(.emblem) {
+    position: relative;
+    animation: pop 800ms var(--ease-spatial) 80ms both;
   }
 
-  @media screen and (max-width: 800px) {
-    .download-links {
-      flex-direction: column;
-      row-gap: 0.7rem;
+  .deco {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .deco-star {
+    top: 4%;
+    right: 6%;
+    width: clamp(2.5rem, 5vw, 4rem);
+    fill: var(--tertiary);
+    --tilt: 8deg;
+    animation: float 7s ease-in-out 1s infinite alternate;
+  }
+
+  .deco-pill {
+    bottom: 8%;
+    left: 6%;
+    width: clamp(3rem, 6vw, 4.75rem);
+    height: clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: 999px;
+    background: var(--secondary);
+    --tilt: -24deg;
+    animation: float 9s ease-in-out 1.4s infinite alternate-reverse;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 
-  #logo {
-    margin-bottom: 2rem;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.7) rotate(-12deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+    to {
+      transform: translateY(-0.85rem) rotate(calc(var(--tilt, 0deg) + 12deg));
+    }
+  }
+
+  @media (max-width: 800px) {
+    .hero {
+      min-height: 0;
+      padding-block: 2.25rem 4rem;
+    }
+
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+      gap: 1.5rem;
+    }
+
+    .hero-copy {
+      align-items: center;
+    }
+
+    .hero-art {
+      order: -1;
+      padding-block: 0.5rem;
+    }
+
+    .hero-art :global(.emblem) {
+      width: min(62vw, 16.5rem);
+    }
+
+    .deco-star {
+      top: 0;
+      right: 8%;
+      width: 2.5rem;
+    }
+
+    .deco-pill {
+      bottom: 0;
+      left: 8%;
+      width: 3rem;
+      height: 1.25rem;
+    }
+
+    .download-links {
+      width: 100%;
+      max-width: 21rem;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+    }
   }
 </style>

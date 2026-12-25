@@ -14,14 +14,55 @@ import Heart from "../assets/icons/Heart.astro";
 
 <style>
   .donate {
-    display: flex;
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 1.5rem;
-    font-weight: 700;
-    border: 0.2rem solid var(--grey);
-    border-radius: 3rem;
-    color: var(--accent);
-    text-decoration: none;
+    justify-content: center;
+    gap: 0.55rem;
+    height: 3rem;
+    padding-inline: 1.5rem;
+    border-radius: 999px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    font-size: 1rem;
+    font-weight: 650;
+    overflow: hidden;
+    transition:
+      border-radius var(--spatial-fast),
+      transform var(--spatial-fast);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: currentColor;
+      opacity: 0;
+      transition: opacity var(--effects-fast);
+    }
+
+    &:hover::before {
+      opacity: 0.1;
+    }
+
+    &:active {
+      border-radius: 0.875rem;
+      transform: scale(0.96);
+
+      &::before {
+        opacity: 0.16;
+      }
+    }
+
+    & :global(svg) {
+      width: 1.2rem;
+      height: 1.2rem;
+      transition: transform var(--spatial-fast);
+    }
+
+    &:hover :global(svg) {
+      transform: scale(1.18) rotate(-8deg);
+    }
   }
 </style>

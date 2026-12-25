@@ -6,54 +6,174 @@ interface Props {
 const { title } = Astro.props;
 ---
 
-<details>
-  <summary>{title}</summary>
-  <p>
-    <slot />
-  </p>
+<details name="faq" data-reveal>
+  <summary>
+    <span class="question">{title}</span>
+    <span class="toggle" aria-hidden="true">
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </span>
+  </summary>
+  <div class="answer"><slot /></div>
 </details>
 
 <style>
-  @keyframes sweep {
-    0% {
-      opacity: 0;
-      margin-left: -10px;
-      margin-right: 10px;
-    }
-
-    100% {
-      opacity: 1;
-      margin-left: 0px;
-      margin-right: 0px;
-    }
-  }
-
   details {
-    border: 0.15em solid var(--grey);
-    padding: 1.5rem 2.5rem;
-    border-radius: 2rem;
+    interpolate-size: allow-keywords;
+    background: var(--surface-container-low);
+    border-radius: 1.75rem;
+    transition:
+      background-color var(--effects-default),
+      border-radius var(--spatial-default);
+
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size var(--spatial-default),
+        content-visibility var(--spatial-default) allow-discrete;
+    }
   }
 
-  details summary {
-    list-style-type: none;
-    font-size: 1.5rem;
-    font-weight: 700;
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.15rem 1.15rem 1.5rem;
+    border-radius: inherit;
+    list-style: none;
     cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::marker {
+      content: "";
+    }
   }
 
-  details p {
-    font-size: 1.2rem;
-    font-weight: 400;
-    padding: 1rem 0;
-    overflow-wrap: break-word;
-    overflow: hidden;
+  .question {
+    font-size: 1.125rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--on-surface);
   }
 
-  details summary::-webkit-details-marker {
-    display: none;
+  .toggle {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    transition:
+      background-color var(--effects-default),
+      color var(--effects-default),
+      border-radius var(--spatial-fast),
+      transform var(--spatial-fast);
+
+    & .bar {
+      position: absolute;
+      width: 1rem;
+      height: 0.125rem;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform var(--spatial-fast);
+
+      &:last-child {
+        transform: rotate(90deg);
+      }
+    }
   }
 
-  details[open] p {
-    animation: sweep 0.5s ease-in-out;
+  /* Keep the state rules below at the top level: Astro only adds its scope
+     attribute to top-level selectors, so nesting them would lower their
+     specificity below the base .toggle rules. */
+  summary:hover .toggle {
+    background: var(--surface-container-highest);
+  }
+
+  summary:active .toggle {
+    border-radius: 0.875rem;
+    transform: scale(0.92);
+  }
+
+  details[open] {
+    background: var(--surface-container);
+    border-radius: 2.25rem;
+  }
+
+  details[open] .toggle {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+
+  details[open] .bar:last-child {
+    transform: rotate(0deg) scaleX(0);
+  }
+
+  details[open]::details-content {
+    block-size: auto;
+  }
+
+  .answer {
+    padding: 0 1.5rem 1.5rem;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--on-surface-variant);
+
+    & :global(p + p),
+    & :global(p + ol) {
+      margin-top: 0.75rem;
+    }
+
+    & :global(a) {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
+
+    & :global(a:hover) {
+      color: var(--on-surface);
+    }
+
+    & :global(ol) {
+      display: grid;
+      gap: 0.4rem;
+      padding-left: 1.25rem;
+    }
+
+    & :global(li) {
+      padding-left: 0.25rem;
+    }
+
+    & :global(li::marker) {
+      color: var(--primary);
+      font-weight: 650;
+    }
+
+    & :global(strong) {
+      color: var(--on-surface);
+      font-weight: 650;
+    }
+
+    & :global(code) {
+      font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+      font-size: 0.875em;
+      background: var(--surface-container-highest);
+      color: var(--primary);
+      padding: 0.15em 0.4em;
+      border-radius: 0.4rem;
+      overflow-wrap: anywhere;
+    }
   }
 </style>

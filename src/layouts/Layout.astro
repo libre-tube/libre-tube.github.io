@@ -1,6 +1,15 @@
 ---
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
+import banner from "../assets/banners/banner.png";
+import { shapeNames, shapes } from "../shapes";
+import "../styles/global.css";
+
+const title = "LibreTube";
+const description = "An alternative frontend for YouTube, for Android.";
+const site = Astro.site ?? new URL("https://libretube.dev");
+const canonical = new URL(Astro.url.pathname, site);
+const ogImage = new URL(banner.src, site);
 ---
 
 <!doctype html>
@@ -9,132 +18,80 @@ import Navbar from "../components/Navbar.astro";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>LibreTube</title>
+    <title>{title}</title>
 
-    <meta
-      name="description"
-      content="An alternative frontend for YouTube, for Android."
-    />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#161316" />
+    <link rel="canonical" href={canonical.href} />
 
-    <meta property="og:url" content="https://libre-tube.github.io" />
+    <meta property="og:url" content={canonical.href} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="LibreTube" />
-    <meta
-      property="og:description"
-      content="An alternative frontend for YouTube, for Android."
-    />
-    <meta property="og:image" content="../assets/banners/banner.png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.href} />
+    <meta property="og:image:width" content="2280" />
+    <meta property="og:image:height" content="1080" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content="libre-tube.github.io" />
-    <meta property="twitter:url" content="https://libre-tube.github.io" />
-    <meta name="twitter:title" content="LibreTube" />
-    <meta
-      name="twitter:description"
-      content="An alternative frontend for YouTube, for Android."
-    />
-    <meta name="twitter:image" content="../assets/banners/banner.png" />
+    <meta name="twitter:domain" content={canonical.hostname} />
+    <meta name="twitter:url" content={canonical.href} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.href} />
+
+    <script is:inline>
+      if (
+        "IntersectionObserver" in window &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("js-reveal");
+      }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg
+      class="shape-defs"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        {
+          shapeNames.map((name) => (
+            <clipPath id={`shape-${name}`} clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.01)" d={shapes[name].outer} />
+            </clipPath>
+          ))
+        }
+      </defs>
+    </svg>
     <Navbar />
-    <main>
+    <main id="main">
       <slot />
-      <Footer />
     </main>
+    <Footer />
+
+    <script>
+      const revealItems = document.querySelectorAll("[data-reveal]");
+      if (
+        document.documentElement.classList.contains("js-reveal") &&
+        revealItems.length
+      ) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (!entry.isIntersecting) continue;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -6% 0px", threshold: 0.08 },
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      }
+    </script>
   </body>
 </html>
-
-<style is:global>
-  @font-face {
-    font-family: "Roboto";
-    font-style: normal;
-    font-weight: 300;
-    font-display: swap;
-    src: url("../assets/fonts/roboto-v30-latin-300.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Roboto";
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url("../assets/fonts/roboto-v30-latin-regular.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Roboto";
-    font-style: normal;
-    font-weight: 500;
-    font-display: swap;
-    src: url("../assets/fonts/roboto-v30-latin-500.woff2") format("woff2");
-  }
-
-  @font-face {
-    font-family: "Roboto";
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url("../assets/fonts/roboto-v30-latin-700.woff2") format("woff2");
-  }
-
-  :root {
-    --background: #161316;
-    --accent: #ffbbaa;
-    --text: #ffffff;
-    --grey: dimgrey;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scrollbar-width: none;
-  }
-
-  body {
-    position: relative;
-    margin: 0;
-    font-family: "Roboto", sans-serif;
-    background-color: var(--background);
-    color: var(--text);
-    letter-spacing: 0.06rem;
-    transition: all ease-in-out 100ms;
-  }
-
-  p {
-    line-height: 1.5;
-  }
-
-  a {
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-  }
-
-  section {
-    min-height: calc(100vh - 5rem);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
-
-  @media only screen and (min-width: 800px) {
-    main {
-      width: 100vw;
-      height: 100vh;
-      scroll-snap-type: y mandatory;
-      overflow-y: auto;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-    }
-
-    main section {
-      scroll-snap-align: start;
-    }
-  }
-</style>

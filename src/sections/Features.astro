@@ -1,86 +1,130 @@
 ---
+import Block from "../assets/icons/Block.astro";
+import Bolt from "../assets/icons/Bolt.astro";
+import Code from "../assets/icons/Code.astro";
+import Shield from "../assets/icons/Shield.astro";
+import Sparkle from "../assets/icons/Sparkle.astro";
+import Subscriptions from "../assets/icons/Subscriptions.astro";
 import Card from "../components/Card.astro";
 ---
 
-<section id="features">
-  <div class="highlights">
-    <Card>
-      <h2>Ad-free, forever</h2>
-      <p>
+<section id="features" class="features" aria-labelledby="features-title">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <h2 id="features-title">Features</h2>
+      <svg class="spark" viewBox="0 0 100 100" aria-hidden="true">
+        <path
+          d="M50 0c5 32 18 45 50 50-32 5-45 18-50 50-5-32-18-45-50-50 32-5 45-18 50-50Z"
+        ></path>
+      </svg>
+    </div>
+
+    <div class="highlights">
+      <Card title="Ad-free, forever" tone="primary" shape="cookie">
+        <Block slot="icon" />
         Watch videos without being interrupted by ads and product placements.
-      </p>
-    </Card>
+      </Card>
 
-    <Card>
-      <h2>Privacy friendly</h2>
-      <p>
-        We don't use any Google services, nor save user data and use any
-        trackers.
-      </p>
-    </Card>
+      <Card
+        title="Privacy friendly"
+        tone="secondary"
+        shape="flower"
+        delay={60}
+      >
+        <Shield slot="icon" />
+        We don't use any Google services, don't save your data and don't include
+        any trackers.
+      </Card>
 
-    <Card>
-      <h2>Lightweight</h2>
-      <p>
-        The app is built with Material Design 3 (also known as Material You),
-        therefore usage feels very smooth.
-      </p>
-    </Card>
+      <Card title="Lightweight" tone="tertiary" shape="sunny" delay={120}>
+        <Bolt slot="icon" />
+        The app is built with Material 3 Expressive, so every swipe and tap
+        feels smooth.
+      </Card>
 
-    <Card>
-      <h2>Free and Open Source</h2>
-      <p>
+      <Card title="Free and Open Source" tone="tertiary" shape="clover">
+        <Code slot="icon" />
         LibreTube is licensed under the GPL-3.0, which is a copylefted libre
         license. Use, study, change and share; with all.
-      </p>
-    </Card>
+      </Card>
 
-    <Card>
-      <h2>Subscriptions</h2>
-      <p>
+      <Card title="Subscriptions" tone="primary" shape="flower" delay={60}>
+        <Subscriptions slot="icon" />
         Subscribe to channels to never miss out the latest videos of your
         favorite content creators.
-      </p>
-    </Card>
+      </Card>
 
-    <Card>
-      <h2>Experience the difference</h2>
-      <p>
+      <Card
+        title="Experience the difference"
+        tone="secondary"
+        shape="cookie"
+        delay={120}
+      >
+        <Sparkle slot="icon" />
         The app supports SponsorBlock, video chapters, user playlists and much
         more!
-      </p>
-    </Card>
+      </Card>
+    </div>
   </div>
 </section>
 
 <style>
-  /* Features Section */
-  .highlights {
-    max-width: 90%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 0 clamp(0, 3vw, 2rem);
-    flex-wrap: wrap;
-    gap: 2rem;
-    justify-content: center;
-    padding-top: 3rem;
+  .container {
+    width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+    margin-inline: auto;
+  }
+
+  .features {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
   }
 
   h2 {
-    text-align: center;
-    font-size: 2rem;
+    font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 
-  p {
-    font-size: 1.3rem;
+  .spark {
+    flex: none;
+    width: clamp(1.75rem, 3vw, 2.5rem);
+    height: auto;
+    fill: var(--secondary);
+    transform: rotate(12deg);
+    animation: twinkle 6s ease-in-out infinite alternate;
   }
 
-  @media screen and (max-width: 800px) {
+  @keyframes twinkle {
+    from {
+      transform: rotate(12deg) scale(0.92);
+    }
+    to {
+      transform: rotate(28deg) scale(1.08);
+    }
+  }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 980px) {
     .highlights {
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      max-width: 90%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .highlights {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

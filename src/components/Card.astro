@@ -1,23 +1,98 @@
 ---
 interface Props {
-  style?: string;
+  title: string;
+  tone?: "primary" | "secondary" | "tertiary";
+  shape?: "cookie" | "flower" | "sunny" | "clover";
+  delay?: number;
 }
 
-const { style } = Astro.props;
+const { title, tone = "primary", shape = "cookie", delay = 0 } = Astro.props;
 ---
 
-<article class="card" style={`${style}`}>
-  <slot />
+<article
+  class={`card tone-${tone}`}
+  data-reveal
+  style={`--reveal-delay: ${delay}ms`}
+>
+  <span
+    class="card-icon"
+    aria-hidden="true"
+    style={`clip-path: url(#shape-${shape})`}
+  >
+    <slot name="icon" />
+  </span>
+  <h3>{title}</h3>
+  <p><slot /></p>
 </article>
 
 <style>
   .card {
     display: flex;
     flex-direction: column;
-    width: fit-content;
-    padding: 1.5rem 1.5rem;
-    border: 0.2rem solid var(--grey);
+    gap: 0.875rem;
+    padding: 1.75rem;
     border-radius: 2rem;
-    gap: 1rem;
+    background: var(--surface-container-low);
+    transition:
+      transform var(--spatial-default),
+      background-color var(--effects-default);
+  }
+
+  @media (hover: hover) {
+    .card:hover {
+      transform: translateY(-0.4rem);
+      background: var(--surface-container);
+    }
+  }
+
+  .card-icon {
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-bottom: 0.4rem;
+    background: var(--card-icon-bg);
+    color: var(--card-icon-fg);
+    transition: transform var(--spatial-fast);
+  }
+
+  .card:hover .card-icon {
+    transform: rotate(-10deg) scale(1.08);
+  }
+
+  .card-icon :global(svg) {
+    width: 1.65rem;
+    height: 1.65rem;
+    fill: currentColor;
+  }
+
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--on-surface);
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--on-surface-variant);
+    max-width: 36ch;
+  }
+
+  .tone-primary {
+    --card-icon-bg: var(--primary-container);
+    --card-icon-fg: var(--on-primary-container);
+  }
+
+  .tone-secondary {
+    --card-icon-bg: var(--secondary-container);
+    --card-icon-fg: var(--on-secondary-container);
+  }
+
+  .tone-tertiary {
+    --card-icon-bg: var(--tertiary-container);
+    --card-icon-fg: var(--on-tertiary-container);
   }
 </style>

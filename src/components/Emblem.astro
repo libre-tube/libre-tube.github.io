@@ -1,0 +1,243 @@
+---
+import { shapeNames, shapes } from "../shapes";
+
+const mark =
+  "M2.12 0c-.2688.004-.5138.2196-.5138.5206v4.9981c0 .1875.1009.3604.2641.4525l9.8769 5.5768c.3522.199.3522.7062 0 .9051L1.8703 18.03a.52.52 0 0 0-.264.4526v4.997c0 .4016.436.6514.7824.4484L22.207 12.3121a.3777.3777 0 0 0-.0003-.652L2.3883.072A.516.516 0 0 0 2.1199 0zm-.005 7.9458c-.2671.006-.5088.2216-.5088.5203v7.056c0 .3982.4296.6484.776.452l6.222-3.528c.3512-.199.3512-.705 0-.904l-6.222-3.528a.515.515 0 0 0-.2674-.0683z";
+---
+
+<!-- Hero emblem: the LibreTube mark on a native Material 3 shape that morphs through the shape library. -->
+<div class="emblem" data-emblem aria-hidden="true">
+  <svg class="emblem-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient
+        id="emblem-gradient"
+        gradientUnits="userSpaceOnUse"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="100"
+      >
+        <stop offset="0" stop-color="#ff5a8b"></stop>
+        <stop offset="1" stop-color="#ffd1a7"></stop>
+      </linearGradient>
+    </defs>
+    <path class="emblem-shell" d={shapes.cookie.outer}></path>
+    <path class="emblem-face" fill="url(#emblem-gradient)" d={shapes.cookie.inner}></path>
+  </svg>
+  <svg
+    class="emblem-mark"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d={mark}></path>
+  </svg>
+</div>
+
+<script>
+  import { shapeNames, shapes, type ShapeName } from "../shapes";
+
+  // Hero emblem morph. The outlines come from shapes.ts (Material Shapes from
+  // androidx.graphics and compose material3, Apache-2.0, see
+  // public/licenses/androidx-shapes.txt) and are stored as 224 evenly spaced
+  // points per shape. The script only has to:
+  //   1. blend every point of the current shape into the matching point of the
+  //      next shape, for the outer and inner outline
+  //   2. draw a smooth Catmull-Rom curve through the blended points, keeping
+  //      sharp corners where the shape has one
+  //   3. ease the blend with the M3 expressive spring curve
+  // Between morphs the exact outlines from shapes.ts are set, so the shapes stay
+  // crisp at rest.
+
+  type Point = [number, number];
+
+  interface Frame {
+    outer: Point[];
+    inner: Point[];
+    outerWeights: number[];
+  }
+
+  const MORPH_MS = 650;
+  const INTERVAL_MS = 3600;
+
+  const emblem = document.querySelector<HTMLElement>("[data-emblem]");
+  const outerPath = emblem?.querySelector<SVGPathElement>(".emblem-shell");
+  const innerPath = emblem?.querySelector<SVGPathElement>(".emblem-face");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (emblem && outerPath && innerPath && !reduceMotion) {
+    const frames = {} as Record<ShapeName, Frame>;
+    for (const name of shapeNames) {
+      const shape = shapes[name];
+      const outer: Point[] = [];
+      const inner: Point[] = [];
+      for (let i = 0; i < shape.outerPoints.length; i += 2) {
+        outer.push([shape.outerPoints[i], shape.outerPoints[i + 1]]);
+        inner.push([shape.innerPoints[i], shape.innerPoints[i + 1]]);
+      }
+      const outerWeights = new Array<number>(outer.length).fill(0);
+      for (const corner of shape.corners) outerWeights[corner] = 1;
+      frames[name] = { outer, inner, outerWeights };
+    }
+
+    const SAMPLES = shapes.cookie.outerPoints.length / 2;
+    const scratchOuter: Point[] = Array.from({ length: SAMPLES }, () => [0, 0]);
+    const scratchInner: Point[] = Array.from({ length: SAMPLES }, () => [0, 0]);
+    const scratchWeights = new Array<number>(SAMPLES).fill(0);
+    const zeroWeights = new Array<number>(SAMPLES).fill(0);
+
+    const format = (value: number) => String(Math.round(value * 100) / 100);
+
+    // Closed corner-preserving Catmull-Rom spline: smooth where the weight is 0,
+    // a sharp corner where it is 1.
+    const splinePath = (points: Point[], weights: number[]) => {
+      let d = "M" + format(points[0][0]) + " " + format(points[0][1]);
+      for (let i = 0; i < SAMPLES; i++) {
+        const p0 = points[i];
+        const p1 = points[(i + 1) % SAMPLES];
+        const prev = points[(i + SAMPLES - 1) % SAMPLES];
+        const next = points[(i + 2) % SAMPLES];
+        const w0 = weights[i];
+        const w1 = weights[(i + 1) % SAMPLES];
+        const outX = ((p1[0] - prev[0]) / 6) * (1 - w0) + ((p1[0] - p0[0]) / 3) * w0;
+        const outY = ((p1[1] - prev[1]) / 6) * (1 - w0) + ((p1[1] - p0[1]) / 3) * w0;
+        const inX = ((next[0] - p0[0]) / 6) * (1 - w1) + ((p1[0] - p0[0]) / 3) * w1;
+        const inY = ((next[1] - p0[1]) / 6) * (1 - w1) + ((p1[1] - p0[1]) / 3) * w1;
+        if (w0 > 0.999 && w1 > 0.999) {
+          d += "L" + format(p1[0]) + " " + format(p1[1]);
+        } else {
+          d +=
+            "C" +
+            format(p0[0] + outX) +
+            " " +
+            format(p0[1] + outY) +
+            " " +
+            format(p1[0] - inX) +
+            " " +
+            format(p1[1] - inY) +
+            " " +
+            format(p1[0]) +
+            " " +
+            format(p1[1]);
+        }
+      }
+      return d + "Z";
+    };
+
+    // Expressive spatial spring: cubic-bezier(0.39, 1.29, 0.35, 0.98).
+    const ease = (() => {
+      const x1 = 0.39,
+        y1 = 1.29,
+        x2 = 0.35,
+        y2 = 0.98;
+      const curve = (t: number, a: number, b: number) =>
+        ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;
+      return (x: number) => {
+        let low = 0;
+        let high = 1;
+        let t = x;
+        for (let i = 0; i < 24; i++) {
+          t = (low + high) / 2;
+          if (curve(t, x1, x2) < x) low = t;
+          else high = t;
+        }
+        return curve(t, y1, y2);
+      };
+    })();
+
+    let index = 0;
+    let raf = 0;
+    let timer: number | undefined;
+
+    const morphTo = (target: number) => {
+      const fromName = shapeNames[index];
+      const toName = shapeNames[target];
+      const from = frames[fromName];
+      const to = frames[toName];
+      const started = performance.now();
+
+      const step = (now: number) => {
+        const x = Math.min(1, (now - started) / MORPH_MS);
+        if (x >= 1) {
+          index = target;
+          outerPath.setAttribute("d", shapes[toName].outer);
+          innerPath.setAttribute("d", shapes[toName].inner);
+          raf = 0;
+          return;
+        }
+        const t = ease(x);
+        for (let i = 0; i < SAMPLES; i++) {
+          const a = from.outer[i];
+          const b = to.outer[i];
+          scratchOuter[i][0] = a[0] + (b[0] - a[0]) * t;
+          scratchOuter[i][1] = a[1] + (b[1] - a[1]) * t;
+          scratchWeights[i] =
+            from.outerWeights[i] + (to.outerWeights[i] - from.outerWeights[i]) * t;
+          const c = from.inner[i];
+          const d = to.inner[i];
+          scratchInner[i][0] = c[0] + (d[0] - c[0]) * t;
+          scratchInner[i][1] = c[1] + (d[1] - c[1]) * t;
+        }
+        outerPath.setAttribute("d", splinePath(scratchOuter, scratchWeights));
+        innerPath.setAttribute("d", splinePath(scratchInner, zeroWeights));
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const advance = () => {
+      if (raf) return;
+      morphTo((index + 1) % shapeNames.length);
+    };
+    const start = () => {
+      if (timer === undefined) timer = window.setInterval(advance, INTERVAL_MS);
+    };
+    const stop = () => {
+      if (timer !== undefined) {
+        window.clearInterval(timer);
+        timer = undefined;
+      }
+    };
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      }).observe(emblem);
+    } else {
+      start();
+    }
+  }
+</script>
+
+<style>
+  .emblem {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(70vw, 22.5rem);
+    aspect-ratio: 1;
+  }
+
+  .emblem-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    /* Let the spring overshoot peek past the 0-100 box instead of clipping flat. */
+    overflow: visible;
+  }
+
+  .emblem-shell {
+    fill: var(--on-surface);
+  }
+
+  .emblem-mark {
+    position: relative;
+    width: 46%;
+    height: auto;
+    color: #3a0d20;
+    /* The mark points right, so its box center sits left of its optical center. */
+    transform: translateX(6%);
+  }
+</style>
