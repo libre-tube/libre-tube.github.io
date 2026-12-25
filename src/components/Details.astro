@@ -25,11 +25,14 @@ const { title } = Astro.props;
     transition:
       background-color var(--effects-default),
       border-radius var(--spatial-default);
-  }
 
-  details[open] {
-    background: var(--surface-container);
-    border-radius: 2.25rem;
+    &::details-content {
+      block-size: 0;
+      overflow-y: clip;
+      transition:
+        block-size var(--spatial-default),
+        content-visibility var(--spatial-default) allow-discrete;
+    }
   }
 
   summary {
@@ -43,14 +46,14 @@ const { title } = Astro.props;
     cursor: pointer;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
-  }
 
-  summary::-webkit-details-marker {
-    display: none;
-  }
+    &::-webkit-details-marker {
+      display: none;
+    }
 
-  summary::marker {
-    content: "";
+    &::marker {
+      content: "";
+    }
   }
 
   .question {
@@ -76,21 +79,24 @@ const { title } = Astro.props;
       color var(--effects-default),
       border-radius var(--spatial-fast),
       transform var(--spatial-fast);
+
+    & .bar {
+      position: absolute;
+      width: 1rem;
+      height: 0.125rem;
+      border-radius: 999px;
+      background: currentColor;
+      transition: transform var(--spatial-fast);
+
+      &:last-child {
+        transform: rotate(90deg);
+      }
+    }
   }
 
-  .bar {
-    position: absolute;
-    width: 1rem;
-    height: 0.125rem;
-    border-radius: 999px;
-    background: currentColor;
-    transition: transform var(--spatial-fast);
-  }
-
-  .bar:last-child {
-    transform: rotate(90deg);
-  }
-
+  /* Keep the state rules below at the top level: Astro only adds its scope
+     attribute to top-level selectors, so nesting them would lower their
+     specificity below the base .toggle rules. */
   summary:hover .toggle {
     background: var(--surface-container-highest);
   }
@@ -98,6 +104,11 @@ const { title } = Astro.props;
   summary:active .toggle {
     border-radius: 0.875rem;
     transform: scale(0.92);
+  }
+
+  details[open] {
+    background: var(--surface-container);
+    border-radius: 2.25rem;
   }
 
   details[open] .toggle {
@@ -109,68 +120,60 @@ const { title } = Astro.props;
     transform: rotate(0deg) scaleX(0);
   }
 
+  details[open]::details-content {
+    block-size: auto;
+  }
+
   .answer {
     padding: 0 1.5rem 1.5rem;
     font-size: 1rem;
     line-height: 1.65;
     color: var(--on-surface-variant);
-  }
 
-  .answer :global(p + p),
-  .answer :global(p + ol) {
-    margin-top: 0.75rem;
-  }
+    & :global(p + p),
+    & :global(p + ol) {
+      margin-top: 0.75rem;
+    }
 
-  .answer :global(a) {
-    color: var(--primary);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
+    & :global(a) {
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+    }
 
-  .answer :global(a:hover) {
-    color: var(--on-surface);
-  }
+    & :global(a:hover) {
+      color: var(--on-surface);
+    }
 
-  .answer :global(ol) {
-    display: grid;
-    gap: 0.4rem;
-    padding-left: 1.25rem;
-  }
+    & :global(ol) {
+      display: grid;
+      gap: 0.4rem;
+      padding-left: 1.25rem;
+    }
 
-  .answer :global(li) {
-    padding-left: 0.25rem;
-  }
+    & :global(li) {
+      padding-left: 0.25rem;
+    }
 
-  .answer :global(li::marker) {
-    color: var(--primary);
-    font-weight: 650;
-  }
+    & :global(li::marker) {
+      color: var(--primary);
+      font-weight: 650;
+    }
 
-  .answer :global(strong) {
-    color: var(--on-surface);
-    font-weight: 650;
-  }
+    & :global(strong) {
+      color: var(--on-surface);
+      font-weight: 650;
+    }
 
-  .answer :global(code) {
-    font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
-    font-size: 0.875em;
-    background: var(--surface-container-highest);
-    color: var(--primary);
-    padding: 0.15em 0.4em;
-    border-radius: 0.4rem;
-    overflow-wrap: anywhere;
-  }
-
-  details::details-content {
-    block-size: 0;
-    overflow-y: clip;
-    transition:
-      block-size var(--spatial-default),
-      content-visibility var(--spatial-default) allow-discrete;
-  }
-
-  details[open]::details-content {
-    block-size: auto;
+    & :global(code) {
+      font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+      font-size: 0.875em;
+      background: var(--surface-container-highest);
+      color: var(--primary);
+      padding: 0.15em 0.4em;
+      border-radius: 0.4rem;
+      overflow-wrap: anywhere;
+    }
   }
 </style>
