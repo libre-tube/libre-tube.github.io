@@ -10,11 +10,17 @@ const { title, tone = "primary", shape = "cookie", delay = 0 } = Astro.props;
 ---
 
 <article
-  class:list={["card", `tone-${tone}`, `shape-${shape}`]}
+  class={`card tone-${tone}`}
   data-reveal
   style={`--reveal-delay: ${delay}ms`}
 >
-  <span class="card-icon" aria-hidden="true"><slot name="icon" /></span>
+  <span
+    class="card-icon"
+    aria-hidden="true"
+    style={`clip-path: url(#shape-${shape})`}
+  >
+    <slot name="icon" />
+  </span>
   <h3>{title}</h3>
   <p><slot /></p>
 </article>
@@ -88,21 +94,5 @@ const { title, tone = "primary", shape = "cookie", delay = 0 } = Astro.props;
   .tone-tertiary {
     --card-icon-bg: var(--tertiary-container);
     --card-icon-fg: var(--on-tertiary-container);
-  }
-
-  .shape-cookie .card-icon {
-    clip-path: url(#shape-cookie);
-  }
-
-  .shape-flower .card-icon {
-    clip-path: url(#shape-flower);
-  }
-
-  .shape-sunny .card-icon {
-    clip-path: url(#shape-sunny);
-  }
-
-  .shape-clover .card-icon {
-    clip-path: url(#shape-clover);
   }
 </style>

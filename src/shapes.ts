@@ -3,6 +3,7 @@
 // of `outer` by 3.5 units, so the emblem rim keeps one width all the way around.
 // `outerPoints` and `innerPoints` are flat x,y lists sampled at 224 even steps along the
 // outline for the emblem morph; `corners` marks the samples that sit on a sharp corner.
+// The point lists mirror the paths above, so resample them if a path changes.
 
 export type ShapeName = "cookie" | "flower" | "sunny" | "clover";
 
