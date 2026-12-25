@@ -1,9 +1,9 @@
 @font-face {
-  font-family: "Roboto Flex";
+  font-family: "Google Sans Flex";
   font-style: normal;
   font-weight: 100 1000;
   font-display: swap;
-  src: url("../assets/fonts/roboto-flex-v31-latin.woff2") format("woff2");
+  src: url("../assets/fonts/google-sans-flex-v28-latin.woff2") format("woff2");
 }
 
 :root {
@@ -95,7 +95,7 @@ html {
 
 body {
   min-height: 100svh;
-  font-family: "Roboto Flex", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Google Sans Flex", "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 1rem;
   line-height: 1.5;
   background-color: var(--surface);
