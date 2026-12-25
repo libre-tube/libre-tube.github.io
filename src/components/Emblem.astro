@@ -62,42 +62,50 @@
   .emblem-shell,
   .emblem-face {
     position: absolute;
-    clip-path: var(--emblem-shape);
+    inset: 0;
     transition: clip-path var(--spatial-slow);
     will-change: clip-path;
   }
 
+  /* The rim is one shape with a true inward offset for the face, so its width is the same
+     everywhere instead of growing and shrinking with the curvature of the outline. */
   .emblem-shell {
-    inset: 0;
     background: var(--on-surface);
+    clip-path: var(--emblem-shape);
   }
 
   .emblem-face {
-    inset: 3.6%;
     display: grid;
     place-items: center;
     background: var(--brand-gradient);
     color: #3a0d20;
+    clip-path: var(--emblem-shape-inner);
   }
 
   .emblem[data-shape="cookie"] {
     --emblem-shape: var(--shape-cookie);
+    --emblem-shape-inner: var(--shape-cookie-inner);
   }
 
   .emblem[data-shape="flower"] {
     --emblem-shape: var(--shape-flower);
+    --emblem-shape-inner: var(--shape-flower-inner);
   }
 
   .emblem[data-shape="sunny"] {
     --emblem-shape: var(--shape-sunny);
+    --emblem-shape-inner: var(--shape-sunny-inner);
   }
 
   .emblem[data-shape="clover"] {
     --emblem-shape: var(--shape-clover);
+    --emblem-shape-inner: var(--shape-clover-inner);
   }
 
   .emblem-mark {
     width: 46%;
     height: auto;
+    /* The mark points right, so its box center sits left of its optical center. */
+    transform: translateX(6%);
   }
 </style>
