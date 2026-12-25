@@ -1,3 +1,8 @@
+// Shape geometry derived from the Material Shapes in AndroidX (androidx.graphics
+// and compose material3), Copyright 2022-2024 The Android Open Source Project,
+// licensed under Apache-2.0. See public/licenses/androidx-shapes.txt for the full
+// license text.
+//
 // Native Material 3 Expressive shapes (Cookie12Sided, Flower, Sunny, Clover4Leaf) from
 // androidx.graphics.shapes, normalized to a 0-100 box. `inner` is the exact inward offset
 // of `outer` by 3.5 units, so the emblem rim keeps one width all the way around.

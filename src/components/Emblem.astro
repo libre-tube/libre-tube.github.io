@@ -37,6 +37,18 @@ const mark =
 <script>
   import { shapeNames, shapes, type ShapeName } from "../shapes";
 
+  // Hero emblem morph. The outlines come from shapes.ts (Material Shapes from
+  // androidx.graphics and compose material3, Apache-2.0, see
+  // public/licenses/androidx-shapes.txt) and are stored as 224 evenly spaced
+  // points per shape. The script only has to:
+  //   1. blend every point of the current shape into the matching point of the
+  //      next shape, for the outer and inner outline
+  //   2. draw a smooth Catmull-Rom curve through the blended points, keeping
+  //      sharp corners where the shape has one
+  //   3. ease the blend with the M3 expressive spring curve
+  // Between morphs the exact outlines from shapes.ts are set, so the shapes stay
+  // crisp at rest.
+
   type Point = [number, number];
 
   interface Frame {
