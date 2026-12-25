@@ -47,7 +47,6 @@ const { title, tone = "primary", shape = "cookie", delay = 0 } = Astro.props;
     margin-bottom: 0.4rem;
     background: var(--card-icon-bg);
     color: var(--card-icon-fg);
-    clip-path: var(--card-shape);
     transition: transform var(--spatial-fast);
   }
 
@@ -91,19 +90,19 @@ const { title, tone = "primary", shape = "cookie", delay = 0 } = Astro.props;
     --card-icon-fg: var(--on-tertiary-container);
   }
 
-  .shape-cookie {
-    --card-shape: var(--shape-cookie);
+  .shape-cookie .card-icon {
+    clip-path: url(#shape-cookie);
   }
 
-  .shape-flower {
-    --card-shape: var(--shape-flower);
+  .shape-flower .card-icon {
+    clip-path: url(#shape-flower);
   }
 
-  .shape-sunny {
-    --card-shape: var(--shape-sunny);
+  .shape-sunny .card-icon {
+    clip-path: url(#shape-sunny);
   }
 
-  .shape-clover {
-    --card-shape: var(--shape-clover);
+  .shape-clover .card-icon {
+    clip-path: url(#shape-clover);
   }
 </style>

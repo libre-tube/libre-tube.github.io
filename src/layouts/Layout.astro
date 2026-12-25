@@ -2,6 +2,7 @@
 import Footer from "../components/Footer.astro";
 import Navbar from "../components/Navbar.astro";
 import banner from "../assets/banners/banner.png";
+import { shapeNames, shapes } from "../shapes";
 import "../styles/global.css";
 
 const title = "LibreTube";
@@ -50,6 +51,23 @@ const ogImage = new URL(banner.src, site);
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    <svg
+      class="shape-defs"
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        {
+          shapeNames.map((name) => (
+            <clipPath id={`shape-${name}`} clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.01)" d={shapes[name].outer} />
+            </clipPath>
+          ))
+        }
+      </defs>
+    </svg>
     <Navbar />
     <main id="main">
       <slot />
